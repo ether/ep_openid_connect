@@ -999,8 +999,8 @@ packages:
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
 
-  jose@6.2.19:
-    resolution: {integrity: sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q==}
+  jose@6.3.0:
+    resolution: {integrity: sha512-LlJZRLi7aBKfJWPFaikQ28HrxWWDU6a0j6zW0L/N+4rpZ5zdTWuf6QlBwGlsJufZuh/rajqt1Hx4JIZ6LaSqFg==}
 
   js-yaml@4.3.2:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
@@ -1348,8 +1348,8 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  tapable@2.3.5:
-    resolution: {integrity: sha512-d3v8XoKcB6f2Ez2phHYI8ywkzkSoApnmrgnEkd9JWSZAaWpUI9xWYJFpe1Qorw+iUCnPGAXSZzCQXxmsMib8IA==}
+  tapable@2.3.6:
+    resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
   tinyglobby@0.2.17:
@@ -1962,7 +1962,7 @@ snapshots:
   enhanced-resolve@5.27.2:
     dependencies:
       graceful-fs: 4.2.12
-      tapable: 2.3.5
+      tapable: 2.3.6
 
   es-abstract-get@1.0.0:
     dependencies:
@@ -2580,7 +2580,7 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  jose@6.2.19: {}
+  jose@6.3.0: {}
 
   js-yaml@4.3.2:
     dependencies:
@@ -2731,7 +2731,7 @@ snapshots:
   oidc-provider@9.16.0(supports-color@7.2.0):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
-      jose: 6.2.19
+      jose: 6.3.0
       koa: 3.3.0
     transitivePeerDependencies:
       - supports-color
@@ -2746,7 +2746,7 @@ snapshots:
 
   openid-client@6.9.1:
     dependencies:
-      jose: 6.2.19
+      jose: 6.3.0
       oauth4webapi: 3.8.9
 
   optionator@0.9.4:
@@ -3001,7 +3001,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  tapable@2.3.5: {}
+  tapable@2.3.6: {}
 
   tinyglobby@0.2.17:
     dependencies:
