@@ -354,6 +354,17 @@ exports.authenticate = (hookName, {req, res, users}) => {
   }
   // Successfully authenticated.
   logger.info('Successfully authenticated user with userinfo:', userinfo);
+  // Normalize JSON-encoded roles claims.
+  if (typeof userinfo.roles === 'string') {
+    try {
+      const roles = JSON.parse(userinfo.roles);
+      if (Array.isArray(roles)) {
+        userinfo.roles = roles;
+      }
+    } catch {
+      // Ignore malformed roles.
+    }
+  }
   req.session.user = users[userinfo.sub];
   if (req.session.user == null) req.session.user = users[userinfo.sub] = {};
   for (const [propName, descriptor] of Object.entries(settings.user_properties)) {
