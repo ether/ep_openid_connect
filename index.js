@@ -355,12 +355,10 @@ exports.authenticate = (hookName, {req, res, users}) => {
   // Successfully authenticated.
   logger.info('Successfully authenticated user with userinfo:', userinfo);
   // Normalize JSON-encoded roles claims.
-  if (typeof userinfo.roles === 'string') {
+  let roles = userinfo.roles;
+  if (typeof roles === 'string') {
     try {
-      const roles = JSON.parse(userinfo.roles);
-      if (Array.isArray(roles)) {
-        userinfo.roles = roles;
-      }
+      roles = JSON.parse(roles);
     } catch {
       // Ignore malformed roles.
     }
@@ -372,8 +370,7 @@ exports.authenticate = (hookName, {req, res, users}) => {
       delete req.session.user[propName];
     } else if (descriptor.claim != null && descriptor.claim in userinfo) {
       req.session.user[propName] = userinfo[descriptor.claim];
-    } else if (descriptor.role != null && Array.isArray(userinfo.roles) &&
-               userinfo.roles.includes(descriptor.role)) {
+    } else if (descriptor.role != null && Array.isArray(roles) && roles.includes(descriptor.role)) {
       // Boolean `true` (not the string `"true"`) so that the value works
       // directly with Etherpad's is_admin/readOnly/canCreate checks.
       req.session.user[propName] = true;
