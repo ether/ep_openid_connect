@@ -10,6 +10,16 @@ const plugins = require('ep_etherpad-lite/static/js/pluginfw/plugin_defs');
 const settings = require('ep_etherpad-lite/node/utils/Settings');
 const supertest = require('supertest');
 
+// Core stamps these on the session user itself (see core's
+// src/node/utils/sessionUser.ts); they describe the session, not the account,
+// so they never appear on the settings.users entry.
+const SESSION_ONLY_KEYS = ['authSource', 'padAuthorizations'];
+const withoutSessionKeys = (user) => {
+  const copy = {...user};
+  for (const k of SESSION_ONLY_KEYS) delete copy[k];
+  return copy;
+};
+
 describe(__filename, function () {
   let agent;
   const backup = {};
@@ -311,7 +321,8 @@ describe(__filename, function () {
       assert.equal(settings.users.normalUser.foo, 'bar');
       // They won't be reference equal because each request loads the user object from the session
       // store.
-      assert.deepEqual(await gotUserP, settings.users.normalUser);
+      assert.deepEqual(
+          withoutSessionKeys(await gotUserP), withoutSessionKeys(settings.users.normalUser));
     });
 
     it('sets settings.users[username] to new object if missing', async function () {
@@ -331,7 +342,8 @@ describe(__filename, function () {
       assert(settings.users.normalUser != null);
       // They won't be reference equal because each request loads the user object from the session
       // store.
-      assert.deepEqual(await gotUserP, settings.users.normalUser);
+      assert.deepEqual(
+          withoutSessionKeys(await gotUserP), withoutSessionKeys(settings.users.normalUser));
     });
 
     it('displayname defaults to name claim', async function () {
